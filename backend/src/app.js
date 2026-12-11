@@ -15,12 +15,21 @@ const adminRoutes = require('./routes/admin.routes');
 const app = express();
 
 // Core middleware
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://movie-ticket-reservation-system-mn9m6940u.vercel.app',
+];
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: allowedOrigins,
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
+
+
 app.use(express.json());
 app.use(requestLogger);
 
