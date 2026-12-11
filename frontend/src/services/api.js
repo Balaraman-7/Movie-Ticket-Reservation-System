@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api',
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    'https://movie-ticket-reservation-system-ri07.onrender.com/api',
   headers: {
     'Content-Type': 'application/json',
   },
